@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Undangan Tasyakuran Khitan — Kenzie</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Undangan khitan digital Muhammad Kenzie Al Fatih.">
+<meta name="description" content="Undangan Khitan Digital Muhammad Kenzie Al Fatih.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gulzar&family=Aref+Ruqaa&display=swap">
 <style>
 :root{
@@ -274,10 +274,13 @@ border:1px solid var(--gold);background:rgba(10,9,8,.85);color:var(--gold2);font
       </div>
       <p class="rv script gold" style="font-size:clamp(44px,13vw,56px);color:#a87f2e;margin-top:20px" data-k="nick"></p>
       <p class="rv big" style="--s:.1s;font-size:23px;font-weight:700;letter-spacing:.05em" data-k="child"></p>
-      <p class="rv sm" style="--s:.2s;margin-top:10px">Putra dari <b>Bapak Darmawan</b> &amp; <b>Ibu Nita Devi Gustriani</b></p>
-      <p class="rv sm it" style="--s:.25s;margin-top:2px" data-k="homeAddr"></p>
-      <hr class="crease rv" style="--s:.3s">
-      <p class="rv it" style="--s:.35s;color:#5a4626">Ya Allah&hellip;<br>Izinkanlah kami membimbing buah hati kami untuk menjalankan sunnah Rasul-Mu dalam membentuk pribadi yang sholeh.</p>
+      <p class="rv sm" style="--s:.2s;margin-top:10px">Putra dari</p>
+      <p class="rv big" style="--s:.25s;margin-top:2px"><b>Bapak Darmawan</b></p>
+      <p class="rv big" style="--s:.3s;font-size:17px;font-weight:500;color:#8a6b2f;letter-spacing:.1em">&amp;</p>
+      <p class="rv big" style="--s:.35s"><b>Ibu Nita Devi Gustriani</b></p>
+      <p class="rv sm it" style="--s:.4s;margin-top:8px" data-k="homeAddr"></p>
+      <hr class="crease rv" style="--s:.45s">
+      <p class="rv it" style="--s:.5s;color:#5a4626">Ya Allah&hellip;<br>Izinkanlah kami membimbing buah hati kami untuk menjalankan sunnah Rasul-Mu dalam membentuk pribadi yang sholeh.</p>
     </article>
   </section>
 
@@ -346,7 +349,7 @@ border:1px solid var(--gold);background:rgba(10,9,8,.85);color:var(--gold2);font
 /* ====== UBAH DATA DI SINI ====== */
 const C={child:"MUHAMMAD KENZIE AL FATIH",nick:"Kenzie",nick2:"— Undangan Tasyakuran Khitan Kenzie —",
 father:"Bapak Darmawan",mother:"Ibu Nita Devi Gustriani",
-homeAddr:"( Bumisari, RT.23/RW.11, Kec. Bojongsari, Kab. Purbalingga )",
+homeAddr:"( Bumisari, RT.23/RW.11,<br>Kec. Bojongsari, Kab. Purbalingga )",
 family:"Kel. Bapak Darmawan",family2:"& Ibu Nita Devi Gustriani",
 dateShort:"Minggu&ndash;Senin, 3&ndash;4 Januari 2027",
 date:"2027-01-03T09:00:00+07:00",end:"2027-01-04T12:00:00+07:00",
@@ -423,10 +426,13 @@ if(au)au.play().catch(()=>{});
 setTimeout(()=>{document.body.classList.remove("lock");scrollTo({top:0,behavior:"instant"});$("#cover").classList.add("gone");reveal();if(au)$("#mu").hidden=false;$("#rp").hidden=false},3600);
 }
 $("#go").onclick=openInv;
-/* ===== baca ulang: kembali ke amplop & buka lagi ===== */
+/* ===== baca ulang: langsung ke amplop (tanpa transisi saat reset) lalu buka lagi ===== */
 function replay(){scrollTo({top:0,behavior:"instant"});$("#pfx").innerHTML="";
-$("#cover").classList.remove("open","gone");document.body.classList.add("lock");
-setTimeout(openInv,1400)}
+const c=$("#cover"),tr=[c,...c.querySelectorAll(".lt,.fl,.sl,.gl")];
+tr.forEach(e=>e.style.transition="none");
+c.classList.remove("open","gone");document.body.classList.add("lock");
+void c.offsetWidth;tr.forEach(e=>e.style.transition="");
+setTimeout(openInv,900)}
 $("#again").onclick=replay;$("#rp").onclick=replay;
 </script>
 </body>
